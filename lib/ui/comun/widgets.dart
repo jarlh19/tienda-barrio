@@ -213,9 +213,16 @@ class ChipPago extends StatelessWidget {
       children: [
         Icon(icono, size: 15, color: esquema.onSurfaceVariant),
         const SizedBox(width: 4),
-        Text(
-          '${metodo.texto(L.of(context))} · ${estado.texto(L.of(context))}',
-          style: TextStyle(fontSize: 12, color: esquema.onSurfaceVariant),
+        // Flexible y no Text a secas: con la letra del sistema en grande, o en
+        // un celular angosto, "Efectivo al recibir · Por pagar" no entra y sin
+        // esto se desborda en vez de recortarse.
+        Flexible(
+          child: Text(
+            '${metodo.texto(L.of(context))} · ${estado.texto(L.of(context))}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 12, color: esquema.onSurfaceVariant),
+          ),
         ),
       ],
     );
