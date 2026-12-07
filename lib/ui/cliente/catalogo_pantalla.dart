@@ -229,13 +229,21 @@ class _TarjetaProducto extends ConsumerWidget {
                 else if (cantidad == 0)
                   SizedBox(
                     height: 34,
-                    child: FilledButton.tonal(
+                    // El "+" va de ícono y no dentro del texto: así no se
+                    // pronuncia al leer la pantalla en voz alta ni hay que
+                    // traducirlo, y en una grilla se reconoce sin leer.
+                    child: FilledButton.tonalIcon(
                       onPressed: () => carrito.agregar(producto),
                       style: FilledButton.styleFrom(
-                        padding: EdgeInsets.zero,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
                         minimumSize: const Size.fromHeight(34),
                       ),
-                      child: Text(L.of(context).agregar),
+                      icon: const Icon(Icons.add, size: 18),
+                      label: Text(
+                        L.of(context).agregar,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   )
                 else
