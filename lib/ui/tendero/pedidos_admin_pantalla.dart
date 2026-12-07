@@ -9,6 +9,34 @@ import '../../l10n/app_localizations.dart';
 import '../comun/etiquetas.dart';
 import '../comun/widgets.dart';
 
+/// Qué pedidos se ven en el panel.
+///
+/// Vive aquí y no en los modelos porque no es parte del negocio: es cómo mira
+/// el tendero su propia lista. *Pendientes* son los que le faltan atender, no
+/// solo los que están en estado `pendiente`: un pedido ya confirmado sigue
+/// siendo trabajo suyo hasta que lo entrega.
+enum FiltroPedidos { todos, pendientes, anulados }
+
+extension _FiltroPedidosX on FiltroPedidos {
+  String texto(L l) => switch (this) {
+        FiltroPedidos.todos => l.pedidosTodos,
+        FiltroPedidos.pendientes => l.pedidosPendientes,
+        FiltroPedidos.anulados => l.pedidosAnulados,
+      };
+
+  bool acepta(Pedido p) => switch (this) {
+        FiltroPedidos.todos => true,
+        FiltroPedidos.pendientes => p.estado.abierto,
+        FiltroPedidos.anulados => p.estado == EstadoPedido.cancelado,
+      };
+
+  String vacio(L l) => switch (this) {
+        FiltroPedidos.todos => l.sinPedidosAun,
+        FiltroPedidos.pendientes => l.sinPedidosPendientes,
+        FiltroPedidos.anulados => l.sinPedidosAnulados,
+      };
+}
+
 class PedidosAdminPantalla extends ConsumerStatefulWidget {
   const PedidosAdminPantalla({super.key});
 
@@ -18,7 +46,7 @@ class PedidosAdminPantalla extends ConsumerStatefulWidget {
 }
 
 class _PedidosAdminPantallaState extends ConsumerState<PedidosAdminPantalla> {
-  bool _soloAbiertos = true;
+  FiltroPedidos _filtro = FiltroPedidos.pendientes;
 
   Future<void> _accion(Future<void> Function() f) async {
     try {
@@ -38,30 +66,38 @@ class _PedidosAdminPantallaState extends ConsumerState<PedidosAdminPantalla> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l.navPedidos),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: FilterChip(
-              label: Text(l.pedidosSoloActivos),
-              selected: _soloAbiertos,
-              onSelected: (v) => setState(() => _soloAbiertos = v),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(56),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: SegmentedButton<FiltroPedidos>(
+              segments: [
+                for (final f in FiltroPedidos.values)
+                  ButtonSegment(value: f, label: Text(f.texto(l))),
+              ],
+              selected: {_filtro},
+              showSelectedIcon: false,
+              onSelectionChanged: (s) => setState(() => _filtro = s.first),
             ),
           ),
-        ],
+        ),
       ),
       body: AsyncVista(
         valor: pedidos,
         alReintentar: () => ref.invalidate(pedidosTiendaProvider),
         constructor: (todos) {
           final lista = ordenarParaTendero(
-            _soloAbiertos ? todos.where((p) => p.estado.abierto).toList() : todos,
+            todos.where(_filtro.acepta).toList(),
             DateTime.now(),
           );
           if (lista.isEmpty) {
             return EstadoVacio(
               icono: Icons.inbox_outlined,
-              titulo: _soloAbiertos ? l.sinPedidosActivos : l.sinPedidosAun,
-              detalle: l.sinPedidosAunDetalle,
+              titulo: _filtro.vacio(l),
+              // Un pedido anulado no va a entrar solo: ahí el consejo sobra.
+              detalle: _filtro == FiltroPedidos.anulados
+                  ? ''
+                  : l.sinPedidosAunDetalle,
             );
           }
           return ListView.builder(

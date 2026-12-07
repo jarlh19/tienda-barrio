@@ -54,6 +54,10 @@ void main() {
     expect(find.text('Orders'), findsWidgets);
     expect(find.text('Inventory'), findsOneWidget);
     expect(find.text('Cash'), findsOneWidget);
-    expect(find.text('Active only'), findsOneWidget);
+    // "All" solo lo dice el filtro; "Pending" y "Cancelled" los repiten los
+    // estados de cada pedido, así que ahí basta con que aparezcan.
+    expect(find.text('All'), findsOneWidget);
+    expect(find.text('Pending'), findsWidgets);
+    expect(find.text('Cancelled'), findsWidgets);
   });
 }

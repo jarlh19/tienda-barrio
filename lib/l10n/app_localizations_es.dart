@@ -52,6 +52,11 @@ class LEs extends L {
       'Ya tienes 3 pedidos en curso. Espera a que la tienda entregue uno antes de pedir otro.';
 
   @override
+  String avisoDeudaAlBorrar(String deuda) {
+    return 'Debes $deuda de fiado. Págalo en la tienda antes de borrar tu cuenta.';
+  }
+
+  @override
   String avisoFaltaCodigoOperacion(String metodo) {
     return 'Ingresa el código de operación de tu $metodo.';
   }
@@ -83,6 +88,10 @@ class LEs extends L {
   String get avisoPedidoNoExiste => 'El pedido ya no existe.';
 
   @override
+  String get avisoPedidosEnCurso =>
+      'Tienes pedidos en curso. Espera a que la tienda los entregue o los cancele antes de borrar tu cuenta.';
+
+  @override
   String get avisoPerfilNoCreado => 'Tu perfil aún no está creado.';
 
   @override
@@ -95,6 +104,20 @@ class LEs extends L {
   @override
   String get avisoTarjetaNoHabilitada =>
       'El pago con tarjeta aún no está habilitado. Usa Yape, Plin, efectivo o fiado.';
+
+  @override
+  String get avisoTenderoNoSeBorra =>
+      'La cuenta del tendero no se borra desde la app.';
+
+  @override
+  String get borrarCuenta => 'Borrar mi cuenta';
+
+  @override
+  String get borrarCuentaConfirmar => 'Borrar cuenta';
+
+  @override
+  String get borrarCuentaDetalle =>
+      'Se borran tu nombre, tu celular y tu dirección. Tus pedidos y pagos quedan en las cuentas de la tienda, sin tu nombre. No se puede deshacer.';
 
   @override
   String get cajaEntro => 'Entró';
@@ -255,29 +278,6 @@ class LEs extends L {
 
   @override
   String get cerrarSesion => 'Cerrar sesión';
-
-  @override
-  String get borrarCuenta => 'Borrar mi cuenta';
-
-  @override
-  String get borrarCuentaDetalle =>
-      'Se borran tu nombre, tu celular y tu dirección. Tus pedidos y pagos quedan en las cuentas de la tienda, sin tu nombre. No se puede deshacer.';
-
-  @override
-  String get borrarCuentaConfirmar => 'Borrar cuenta';
-
-  @override
-  String get avisoTenderoNoSeBorra =>
-      'La cuenta del tendero no se borra desde la app.';
-
-  @override
-  String get avisoPedidosEnCurso =>
-      'Tienes pedidos en curso. Espera a que la tienda los entregue o los cancele antes de borrar tu cuenta.';
-
-  @override
-  String avisoDeudaAlBorrar(String deuda) {
-    return 'Debes $deuda de fiado. Págalo en la tienda antes de borrar tu cuenta.';
-  }
 
   @override
   String get checkoutEntrega => 'Entrega';
@@ -847,7 +847,13 @@ class LEs extends L {
   }
 
   @override
-  String get pedidosSoloActivos => 'Solo activos';
+  String get pedidosAnulados => 'Anulados';
+
+  @override
+  String get pedidosPendientes => 'Pendientes';
+
+  @override
+  String get pedidosTodos => 'Todos';
 
   @override
   String get perfilDatosGuardados => 'Datos guardados';
@@ -1147,7 +1153,7 @@ class LEs extends L {
   String get sinMovimientosPunto => 'Sin movimientos.';
 
   @override
-  String get sinPedidosActivos => 'No hay pedidos activos';
+  String get sinPedidosAnulados => 'No hay pedidos anulados';
 
   @override
   String get sinPedidosAun => 'Aún no hay pedidos';
@@ -1159,6 +1165,9 @@ class LEs extends L {
   @override
   String get sinPedidosDetalle =>
       'Cuando hagas tu primer pedido lo verás aquí.';
+
+  @override
+  String get sinPedidosPendientes => 'No hay pedidos pendientes';
 
   @override
   String get sinPedidosTitulo => 'Todavía no has pedido nada';

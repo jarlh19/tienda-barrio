@@ -175,6 +175,12 @@ abstract class L {
   /// **'Ya tienes 3 pedidos en curso. Espera a que la tienda entregue uno antes de pedir otro.'**
   String get avisoDemasiadosPedidos;
 
+  /// No description provided for @avisoDeudaAlBorrar.
+  ///
+  /// In es, this message translates to:
+  /// **'Debes {deuda} de fiado. Págalo en la tienda antes de borrar tu cuenta.'**
+  String avisoDeudaAlBorrar(String deuda);
+
   /// No description provided for @avisoFaltaCodigoOperacion.
   ///
   /// In es, this message translates to:
@@ -222,6 +228,12 @@ abstract class L {
   /// **'El pedido ya no existe.'**
   String get avisoPedidoNoExiste;
 
+  /// No description provided for @avisoPedidosEnCurso.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes pedidos en curso. Espera a que la tienda los entregue o los cancele antes de borrar tu cuenta.'**
+  String get avisoPedidosEnCurso;
+
   /// No description provided for @avisoPerfilNoCreado.
   ///
   /// In es, this message translates to:
@@ -245,6 +257,30 @@ abstract class L {
   /// In es, this message translates to:
   /// **'El pago con tarjeta aún no está habilitado. Usa Yape, Plin, efectivo o fiado.'**
   String get avisoTarjetaNoHabilitada;
+
+  /// No description provided for @avisoTenderoNoSeBorra.
+  ///
+  /// In es, this message translates to:
+  /// **'La cuenta del tendero no se borra desde la app.'**
+  String get avisoTenderoNoSeBorra;
+
+  /// No description provided for @borrarCuenta.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar mi cuenta'**
+  String get borrarCuenta;
+
+  /// No description provided for @borrarCuentaConfirmar.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar cuenta'**
+  String get borrarCuentaConfirmar;
+
+  /// No description provided for @borrarCuentaDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borran tu nombre, tu celular y tu dirección. Tus pedidos y pagos quedan en las cuentas de la tienda, sin tu nombre. No se puede deshacer.'**
+  String get borrarCuentaDetalle;
 
   /// No description provided for @cajaEntro.
   ///
@@ -551,42 +587,6 @@ abstract class L {
   /// In es, this message translates to:
   /// **'Cerrar sesión'**
   String get cerrarSesion;
-
-  /// No description provided for @borrarCuenta.
-  ///
-  /// In es, this message translates to:
-  /// **'Borrar mi cuenta'**
-  String get borrarCuenta;
-
-  /// No description provided for @borrarCuentaDetalle.
-  ///
-  /// In es, this message translates to:
-  /// **'Se borran tu nombre, tu celular y tu dirección. Tus pedidos y pagos quedan en las cuentas de la tienda, sin tu nombre. No se puede deshacer.'**
-  String get borrarCuentaDetalle;
-
-  /// No description provided for @borrarCuentaConfirmar.
-  ///
-  /// In es, this message translates to:
-  /// **'Borrar cuenta'**
-  String get borrarCuentaConfirmar;
-
-  /// No description provided for @avisoTenderoNoSeBorra.
-  ///
-  /// In es, this message translates to:
-  /// **'La cuenta del tendero no se borra desde la app.'**
-  String get avisoTenderoNoSeBorra;
-
-  /// No description provided for @avisoPedidosEnCurso.
-  ///
-  /// In es, this message translates to:
-  /// **'Tienes pedidos en curso. Espera a que la tienda los entregue o los cancele antes de borrar tu cuenta.'**
-  String get avisoPedidosEnCurso;
-
-  /// No description provided for @avisoDeudaAlBorrar.
-  ///
-  /// In es, this message translates to:
-  /// **'Debes {deuda} de fiado. Págalo en la tienda antes de borrar tu cuenta.'**
-  String avisoDeudaAlBorrar(String deuda);
 
   /// No description provided for @checkoutEntrega.
   ///
@@ -1560,11 +1560,23 @@ abstract class L {
   /// **'Pedido {codigo}'**
   String pedidoNumero(String codigo);
 
-  /// No description provided for @pedidosSoloActivos.
+  /// No description provided for @pedidosAnulados.
   ///
   /// In es, this message translates to:
-  /// **'Solo activos'**
-  String get pedidosSoloActivos;
+  /// **'Anulados'**
+  String get pedidosAnulados;
+
+  /// No description provided for @pedidosPendientes.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendientes'**
+  String get pedidosPendientes;
+
+  /// No description provided for @pedidosTodos.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get pedidosTodos;
 
   /// No description provided for @perfilDatosGuardados.
   ///
@@ -2040,11 +2052,11 @@ abstract class L {
   /// **'Sin movimientos.'**
   String get sinMovimientosPunto;
 
-  /// No description provided for @sinPedidosActivos.
+  /// No description provided for @sinPedidosAnulados.
   ///
   /// In es, this message translates to:
-  /// **'No hay pedidos activos'**
-  String get sinPedidosActivos;
+  /// **'No hay pedidos anulados'**
+  String get sinPedidosAnulados;
 
   /// No description provided for @sinPedidosAun.
   ///
@@ -2063,6 +2075,12 @@ abstract class L {
   /// In es, this message translates to:
   /// **'Cuando hagas tu primer pedido lo verás aquí.'**
   String get sinPedidosDetalle;
+
+  /// No description provided for @sinPedidosPendientes.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay pedidos pendientes'**
+  String get sinPedidosPendientes;
 
   /// No description provided for @sinPedidosTitulo.
   ///

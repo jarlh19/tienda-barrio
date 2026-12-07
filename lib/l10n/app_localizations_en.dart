@@ -51,6 +51,11 @@ class LEn extends L {
       'You already have 3 orders in progress. Wait until the store delivers one before ordering again.';
 
   @override
+  String avisoDeudaAlBorrar(String deuda) {
+    return 'You owe $deuda on credit. Pay it at the store before deleting your account.';
+  }
+
+  @override
   String avisoFaltaCodigoOperacion(String metodo) {
     return 'Enter the operation code from your $metodo.';
   }
@@ -81,6 +86,10 @@ class LEn extends L {
   String get avisoPedidoNoExiste => 'That order no longer exists.';
 
   @override
+  String get avisoPedidosEnCurso =>
+      'You have orders in progress. Wait until the store delivers or cancels them before deleting your account.';
+
+  @override
   String get avisoPerfilNoCreado => 'Your profile has not been created yet.';
 
   @override
@@ -93,6 +102,20 @@ class LEn extends L {
   @override
   String get avisoTarjetaNoHabilitada =>
       'Card payments are not enabled yet. Use Yape, Plin, cash or store credit.';
+
+  @override
+  String get avisoTenderoNoSeBorra =>
+      'The shopkeeper\'s account can\'t be deleted from the app.';
+
+  @override
+  String get borrarCuenta => 'Delete my account';
+
+  @override
+  String get borrarCuentaConfirmar => 'Delete account';
+
+  @override
+  String get borrarCuentaDetalle =>
+      'Your name, phone and address are deleted. Your orders and payments stay in the store\'s books, without your name. This can\'t be undone.';
 
   @override
   String get cajaEntro => 'In';
@@ -253,29 +276,6 @@ class LEn extends L {
 
   @override
   String get cerrarSesion => 'Sign out';
-
-  @override
-  String get borrarCuenta => 'Delete my account';
-
-  @override
-  String get borrarCuentaDetalle =>
-      'Your name, phone and address are deleted. Your orders and payments stay in the store\'s books, without your name. This can\'t be undone.';
-
-  @override
-  String get borrarCuentaConfirmar => 'Delete account';
-
-  @override
-  String get avisoTenderoNoSeBorra =>
-      'The shopkeeper\'s account can\'t be deleted from the app.';
-
-  @override
-  String get avisoPedidosEnCurso =>
-      'You have orders in progress. Wait until the store delivers or cancels them before deleting your account.';
-
-  @override
-  String avisoDeudaAlBorrar(String deuda) {
-    return 'You owe $deuda on credit. Pay it at the store before deleting your account.';
-  }
 
   @override
   String get checkoutEntrega => 'Delivery';
@@ -845,7 +845,13 @@ class LEn extends L {
   }
 
   @override
-  String get pedidosSoloActivos => 'Active only';
+  String get pedidosAnulados => 'Cancelled';
+
+  @override
+  String get pedidosPendientes => 'Pending';
+
+  @override
+  String get pedidosTodos => 'All';
 
   @override
   String get perfilDatosGuardados => 'Details saved';
@@ -1145,7 +1151,7 @@ class LEn extends L {
   String get sinMovimientosPunto => 'No activity.';
 
   @override
-  String get sinPedidosActivos => 'No active orders';
+  String get sinPedidosAnulados => 'No cancelled orders';
 
   @override
   String get sinPedidosAun => 'No orders yet';
@@ -1155,6 +1161,9 @@ class LEn extends L {
 
   @override
   String get sinPedidosDetalle => 'Your first order will show up here.';
+
+  @override
+  String get sinPedidosPendientes => 'No pending orders';
 
   @override
   String get sinPedidosTitulo => 'You haven\'t ordered anything yet';

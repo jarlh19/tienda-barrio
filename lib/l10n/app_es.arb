@@ -23,6 +23,14 @@
     }
   },
   "avisoDemasiadosPedidos": "Ya tienes 3 pedidos en curso. Espera a que la tienda entregue uno antes de pedir otro.",
+  "avisoDeudaAlBorrar": "Debes {deuda} de fiado. Págalo en la tienda antes de borrar tu cuenta.",
+  "@avisoDeudaAlBorrar": {
+    "placeholders": {
+      "deuda": {
+        "type": "String"
+      }
+    }
+  },
   "avisoFaltaCodigoOperacion": "Ingresa el código de operación de tu {metodo}.",
   "@avisoFaltaCodigoOperacion": {
     "placeholders": {
@@ -53,10 +61,15 @@
   "avisoInsumoNoExiste": "Ese insumo ya no existe.",
   "avisoOperacionFallida": "No se pudo completar la operación.",
   "avisoPedidoNoExiste": "El pedido ya no existe.",
+  "avisoPedidosEnCurso": "Tienes pedidos en curso. Espera a que la tienda los entregue o los cancele antes de borrar tu cuenta.",
   "avisoPerfilNoCreado": "Tu perfil aún no está creado.",
   "avisoSesionRequerida": "Inicia sesión para pedir.",
   "avisoSinConexion": "No se pudo conectar con la tienda. Revisa tu internet.",
   "avisoTarjetaNoHabilitada": "El pago con tarjeta aún no está habilitado. Usa Yape, Plin, efectivo o fiado.",
+  "avisoTenderoNoSeBorra": "La cuenta del tendero no se borra desde la app.",
+  "borrarCuenta": "Borrar mi cuenta",
+  "borrarCuentaConfirmar": "Borrar cuenta",
+  "borrarCuentaDetalle": "Se borran tu nombre, tu celular y tu dirección. Tus pedidos y pagos quedan en las cuentas de la tienda, sin tu nombre. No se puede deshacer.",
   "cajaEntro": "Entró",
   "cajaMargen": "Margen {margen}% · {unidades} unidades vendidas",
   "@cajaMargen": {
@@ -125,19 +138,6 @@
   "catalogoSinResultados": "Sin resultados",
   "catalogoSinResultadosDetalle": "Prueba con otro nombre o cambia de categoría.",
   "cerrarSesion": "Cerrar sesión",
-  "borrarCuenta": "Borrar mi cuenta",
-  "borrarCuentaDetalle": "Se borran tu nombre, tu celular y tu dirección. Tus pedidos y pagos quedan en las cuentas de la tienda, sin tu nombre. No se puede deshacer.",
-  "borrarCuentaConfirmar": "Borrar cuenta",
-  "avisoTenderoNoSeBorra": "La cuenta del tendero no se borra desde la app.",
-  "avisoPedidosEnCurso": "Tienes pedidos en curso. Espera a que la tienda los entregue o los cancele antes de borrar tu cuenta.",
-  "avisoDeudaAlBorrar": "Debes {deuda} de fiado. Págalo en la tienda antes de borrar tu cuenta.",
-  "@avisoDeudaAlBorrar": {
-    "placeholders": {
-      "deuda": {
-        "type": "String"
-      }
-    }
-  },
   "checkoutEntrega": "Entrega",
   "checkoutFormaPago": "Forma de pago",
   "checkoutNota": "Nota para la tienda (opcional)",
@@ -590,7 +590,9 @@
       }
     }
   },
-  "pedidosSoloActivos": "Solo activos",
+  "pedidosAnulados": "Anulados",
+  "pedidosPendientes": "Pendientes",
+  "pedidosTodos": "Todos",
   "perfilDatosGuardados": "Datos guardados",
   "perfilTitulo": "Mi perfil",
   "periodoHoy": "Hoy",
@@ -892,10 +894,11 @@
   "sinMovimientosPeriodo": "Sin movimientos en este periodo",
   "sinMovimientosPeriodoDetalle": "Registra una producción o espera la primera venta.",
   "sinMovimientosPunto": "Sin movimientos.",
-  "sinPedidosActivos": "No hay pedidos activos",
+  "sinPedidosAnulados": "No hay pedidos anulados",
   "sinPedidosAun": "Aún no hay pedidos",
   "sinPedidosAunDetalle": "Los pedidos nuevos aparecen aquí al instante.",
   "sinPedidosDetalle": "Cuando hagas tu primer pedido lo verás aquí.",
+  "sinPedidosPendientes": "No hay pedidos pendientes",
   "sinPedidosTitulo": "Todavía no has pedido nada",
   "sinQr": "Todavía no subes tu QR",
   "stockHelperExistente": "Para reponer, usa Producción o Compra en Caja",
