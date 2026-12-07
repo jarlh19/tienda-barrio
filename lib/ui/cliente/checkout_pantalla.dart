@@ -93,7 +93,8 @@ class _CheckoutPantallaState extends ConsumerState<CheckoutPantalla> {
     return Scaffold(
       appBar: AppBar(title: Text(l.pagarTitulo)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: conBarraSistema(
+            context, const EdgeInsets.fromLTRB(16, 8, 16, 24)),
         children: [
           _Seccion(
             titulo: l.checkoutEntrega,

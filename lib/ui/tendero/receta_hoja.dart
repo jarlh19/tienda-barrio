@@ -101,7 +101,8 @@ class _EditorRecetaState extends ConsumerState<_EditorReceta> {
     final receta = ref.watch(recetaProvider(p.id));
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+      padding: conBarraSistema(
+          context, const EdgeInsets.fromLTRB(20, 0, 20, 24)),
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

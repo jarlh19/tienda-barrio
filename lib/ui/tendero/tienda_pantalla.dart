@@ -133,7 +133,7 @@ class _FormularioState extends ConsumerState<_Formulario> {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: conBarraSistema(context, const EdgeInsets.all(16)),
       children: [
         Text(
           L.of(context).tiendaExplicacion,

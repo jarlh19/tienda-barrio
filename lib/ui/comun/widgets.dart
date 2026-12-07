@@ -25,6 +25,19 @@ void mostrarAviso(BuildContext context, String texto) {
     ..showSnackBar(SnackBar(content: Text(texto)));
 }
 
+/// Relleno que deja sitio a la barra de navegación del sistema.
+///
+/// Desde Android 15 la app se dibuja de borde a borde: esa barra se superpone
+/// al contenido en vez de empujarlo, así que el último control de una lista o
+/// de una hoja queda medio tapado y no se puede tocar.
+///
+/// Su alto cambia entre modelos y entre usar los tres botones o los gestos,
+/// por eso se pregunta en vez de descontar un número fijo. Se usa `padding` y
+/// no `viewPadding` a propósito: con el teclado abierto vale cero, que es lo
+/// correcto, porque entonces la barra queda sobre el teclado.
+EdgeInsets conBarraSistema(BuildContext context, EdgeInsets base) =>
+    base.copyWith(bottom: base.bottom + MediaQuery.paddingOf(context).bottom);
+
 /// Copia un texto al portapapeles y lo avisa.
 ///
 /// Está pensado para el número de Yape o Plin: el vecino va a salir de la app

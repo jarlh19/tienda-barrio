@@ -121,7 +121,8 @@ class _DetalleCuenta extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return ListView(
       controller: controlador,
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+      padding: conBarraSistema(
+          context, const EdgeInsets.fromLTRB(20, 0, 20, 32)),
       children: [
         Text(cuenta.clienteNombre,
             style: Theme.of(context).textTheme.titleLarge),

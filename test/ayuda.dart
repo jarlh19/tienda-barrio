@@ -24,9 +24,21 @@ List<Override> en(String idioma) =>
     [idiomaProvider.overrideWith(() => _IdiomaFijo(Locale(idioma)))];
 
 /// Una pantalla suelta, con las traducciones cargadas.
-Widget pantalla(Widget hija, {String idioma = 'es'}) => MaterialApp(
+///
+/// [barraSistema] simula el alto de la barra de navegación de Android, la de
+/// los tres botones o la del gesto. Vale cero en un test corriente; se le pone
+/// un alto para comprobar que nada del contenido queda debajo de ella.
+Widget pantalla(Widget hija, {String idioma = 'es', double barraSistema = 0}) =>
+    MaterialApp(
       locale: Locale(idioma),
       supportedLocales: L.supportedLocales,
       localizationsDelegates: L.localizationsDelegates,
+      builder: (context, hijo) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          padding: EdgeInsets.only(bottom: barraSistema),
+          viewPadding: EdgeInsets.only(bottom: barraSistema),
+        ),
+        child: hijo!,
+      ),
       home: hija,
     );

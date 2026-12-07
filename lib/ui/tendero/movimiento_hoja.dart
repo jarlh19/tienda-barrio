@@ -287,7 +287,8 @@ class _HojaMovimientoState extends ConsumerState<_HojaMovimiento> {
     final p = _producto;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+      padding: conBarraSistema(
+          context, const EdgeInsets.fromLTRB(20, 0, 20, 24)),
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

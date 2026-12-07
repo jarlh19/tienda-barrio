@@ -437,7 +437,8 @@ class _EditorProductoState extends ConsumerState<_EditorProducto> {
     final categorias = ref.watch(categoriasProvider).valueOrNull ?? const [];
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+      padding: conBarraSistema(
+          context, const EdgeInsets.fromLTRB(20, 0, 20, 24)),
       child: Form(
         key: _form,
         child: SingleChildScrollView(

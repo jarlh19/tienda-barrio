@@ -254,7 +254,8 @@ class _EditorInsumoState extends ConsumerState<_EditorInsumo> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+      padding: conBarraSistema(
+          context, const EdgeInsets.fromLTRB(20, 0, 20, 24)),
       child: Form(
         key: _form,
         child: SingleChildScrollView(
@@ -495,7 +496,8 @@ class _CompraInsumoState extends ConsumerState<_CompraInsumo> {
             (insumo.stock + _enUnidadBase);
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+      padding: conBarraSistema(
+          context, const EdgeInsets.fromLTRB(20, 0, 20, 24)),
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
